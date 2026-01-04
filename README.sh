@@ -39,10 +39,24 @@ docker compose up
 
 If you run `docker compose up` for the first time, the InvenioRDM setup script needs to run. This script will create the InvenioRDM database, initialize the OpenSearch indexes, and create an admin user. The script will also install the default InvenioRDM records and communities.
 
+## lapsi docker (mac)
+## branch codespace
 ```bash
 docker exec -it invenio-rdm-starter-worker-1 setup.sh
 ```
+docker compose down
+docker compose up --build
 
+# Watch logs
+docker compose logs -f web
+
+# Or just the web service
+docker compose logs -f invenio-rdm-starter-web-1
+# no service
+docker ps
+docker compose logs -f search # wks.
+
+docker compose logs -f web # no log
 
 Open a web browser and navigate to [https://localhost](https://localhost). One default admin user is created during setup: email `admin@inveniosoftware.org`, password `changeme`.
 
