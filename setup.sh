@@ -16,6 +16,13 @@ invenio access allow superuser-access role admin
 invenio roles create administration
 invenio access allow administration-access role administration
 
+#####################################################################
+invenio users create feringuhl@gmail.com --password 'password' --active --profile '{"full_name": "esteeschwarz"}'
+#invenio roles add feringuhl@gmail.com admin
+#invenio users set feringuhl@gmail.com --profile '{"full_name": "esteeschwarz"}'
+echo "---- user guhl created ----"
+
+
 # Administration moderation role
 invenio roles create administration-moderation
 invenio access allow administration-moderation role administration-moderation
@@ -29,7 +36,7 @@ invenio rdm-records custom-fields init
 
 # Creating custom fields for communities...
 invenio communities custom-fields init
-
+echo "--- next dauert bissel ---"
 # Creating rdm fixtures...
 invenio rdm-records fixtures
 
